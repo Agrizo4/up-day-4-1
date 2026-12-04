@@ -12,7 +12,7 @@ class RegisterRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,21 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'login' => 'required|string|unique:users,login|regex:/^[a-zA-Z0-9]+$/|min:6',
+            'password' => 'required|min:8',
+            'FIO' => 'required',
+            'phone' => 'required',
+            'email' => 'required|email',
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'required' => 'Обязательно',
+            'unique' => 'Данное значение уже занято',
+            'login.min' => 'Минимальная длина 6',
+            'password.min' => 'Минимальная длина 8',
         ];
     }
 }
