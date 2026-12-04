@@ -4,8 +4,9 @@
     <div class="row">
         <div class="col"></div>
         <div class="col">
-            <form method="POST">
+            <form method="POST" class="form-control">
                 @csrf
+                <h1>Регистрация</h1>
                 <div class="mb-3">
                     <label for="email" class="form-label">Email</label>
                     <input type="email" class="form-control" id="email" name="email" aria-describedby="emailHelp">
@@ -43,6 +44,10 @@
                 </div>
                 <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
             </form>
+            <div>
+                Есть аккаунт?
+                <a href="{{route('login')}}">Войти</a>
+            </div>
         </div>
         <div class="col"></div>
     </div>

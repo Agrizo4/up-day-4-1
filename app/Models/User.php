@@ -36,4 +36,9 @@ class User extends Authenticatable
         'FIO',
         'phone'
     ];
+
+    public function applications()
+    {
+        return $this->hasMany(Appication::class);
+    }
 }
